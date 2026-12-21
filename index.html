@@ -12,7 +12,8 @@
     --text:#ffffff;
     --accent:#D5FF3F;
     --card:#242424;
-    --muted:#bbbbbb;
+    --muted:#bcbcbc;
+    --line:#383838;
 }
 
 body.light{
@@ -21,6 +22,7 @@ body.light{
     --accent:#739900;
     --card:#ffffff;
     --muted:#555555;
+    --line:#dddddd;
 }
 
 *{
@@ -46,6 +48,7 @@ header{
     position:sticky;
     top:0;
     background:var(--bg);
+    border-bottom:1px solid var(--line);
     z-index:100;
 }
 
@@ -60,14 +63,15 @@ header{
 
 nav{
     display:flex;
-    gap:22px;
+    gap:18px;
     flex-wrap:wrap;
 }
 
 nav a{
-    text-decoration:none;
     color:var(--text);
-    font-weight:600;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
 }
 
 nav a:hover{
@@ -78,7 +82,7 @@ button{
     cursor:pointer;
     background:var(--card);
     color:var(--text);
-    border:1px solid #88888850;
+    border:1px solid var(--line);
     padding:12px 16px;
     border-radius:30px;
 }
@@ -88,13 +92,13 @@ button{
     display:grid;
     grid-template-columns:1fr 1fr;
     align-items:center;
-    gap:40px;
+    gap:45px;
     padding:60px 7%;
 }
 
 .hero h1{
-    font-weight:900;
     font-size:clamp(44px,7vw,105px);
+    font-weight:900;
     line-height:1;
     letter-spacing:-.055em;
 }
@@ -106,17 +110,16 @@ button{
 .hero p{
     color:var(--muted);
     line-height:1.7;
-    margin:25px 0;
     font-size:19px;
+    margin:25px 0;
 }
 
 .profile{
-    position:relative;
     display:flex;
     justify-content:center;
     align-items:flex-end;
     background:#D5FF3F;
-    border-radius:40% 40% 24px 24px;
+    border-radius:40% 40% 25px 25px;
     overflow:hidden;
 }
 
@@ -140,22 +143,23 @@ button{
 }
 
 .strip{
+    padding:20px;
     background:#D5FF3F;
     color:#171717;
-    text-align:center;
-    padding:20px;
     font-weight:900;
     letter-spacing:1px;
+    text-align:center;
 }
 
 section{
     padding:75px 7%;
-    scroll-margin-top:130px;
+    scroll-margin-top:135px;
 }
 
 h2{
     font-size:clamp(32px,5vw,65px);
     margin-bottom:30px;
+    letter-spacing:-.04em;
 }
 
 h2 span{
@@ -171,9 +175,9 @@ h2 span{
 
 .card{
     background:var(--card);
+    border:1px solid var(--line);
     border-radius:18px;
     overflow:hidden;
-    border:1px solid #88888830;
     transition:.3s;
 }
 
@@ -185,8 +189,8 @@ h2 span{
 .preview{
     aspect-ratio:16/10;
     display:flex;
-    align-items:center;
     justify-content:center;
+    align-items:center;
     color:var(--muted);
 }
 
@@ -194,11 +198,181 @@ h2 span{
     padding:22px;
 }
 
-.about{
-    max-width:850px;
-    font-size:20px;
+.about-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:45px;
+    align-items:center;
+}
+
+.about-content h3{
+    font-size:32px;
+    line-height:1.2;
+    margin-bottom:18px;
+}
+
+.about-content p{
+    font-size:18px;
+    line-height:1.9;
     color:var(--muted);
+}
+
+.role{
+    color:var(--accent);
+    font-size:17px;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+.experience{
+    background:#D5FF3F;
+    color:#171717;
+    border-radius:24px;
+    padding:40px;
+    text-align:center;
+}
+
+.experience strong{
+    font-size:clamp(65px,10vw,130px);
+    font-weight:900;
+    line-height:1;
+    display:block;
+}
+
+.experience p{
+    font-size:22px;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+/* 3D CREATIVE TOOLS */
+
+.tools-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.tool-card{
+    padding:30px 24px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    perspective:600px;
+    transition:.35s;
+}
+
+.tool-card:hover{
+    transform:translateY(-8px);
+    border-color:var(--accent);
+}
+
+.tool-icon{
+    width:94px;
+    height:94px;
+    border-radius:21px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:39px;
+    font-weight:900;
+    margin:12px auto 30px;
+    transform:rotateX(12deg) rotateY(-15deg);
+    box-shadow:
+      5px 7px 0 var(--depth),
+      9px 13px 0 var(--depth),
+      12px 19px 24px #00000045,
+      inset 1px 2px 2px #ffffff44;
+    transition:transform .4s, box-shadow .4s;
+    border:1px solid #ffffff35;
+}
+
+.tool-card:hover .tool-icon{
+    transform:translateY(-12px)
+    rotateX(0deg) rotateY(12deg);
+    box-shadow:
+      5px 7px 0 var(--depth),
+      9px 13px 0 var(--depth),
+      0 20px 35px #00000055;
+}
+
+.tool-card h3{
+    font-size:21px;
+    margin-bottom:12px;
+}
+
+.tool-card p{
+    color:var(--muted);
+    font-size:15px;
     line-height:1.8;
+}
+
+.ps{
+    background:#001e36;
+    color:#31a8ff;
+    --depth:#00588c;
+}
+
+.ai{
+    background:#301500;
+    color:#ff9a00;
+    --depth:#773a00;
+}
+
+.pr{
+    background:#17052d;
+    color:#9999ff;
+    --depth:#41418d;
+}
+
+.lr{
+    background:#001e36;
+    color:#31a8ff;
+    --depth:#00588c;
+}
+
+.canva{
+    background:linear-gradient(
+      135deg,#00c4cc,#7d2ae8);
+    color:white;
+    --depth:#5340ad;
+    font-size:23px;
+    font-style:italic;
+}
+
+.capcut{
+    background:#ffffff;
+    color:#171717;
+    --depth:#888888;
+}
+
+.iphone{
+    background:linear-gradient(
+      135deg,#606060,#171717);
+    color:white;
+    --depth:#080808;
+}
+
+.genai{
+    background:#D5FF3F;
+    color:#171717;
+    --depth:#789700;
+}
+
+.primary{
+    border:2px solid var(--accent);
+}
+
+.expertise-label{
+    display:inline-block;
+    background:#D5FF3F;
+    color:#171717;
+    border-radius:20px;
+    padding:7px 12px;
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:12px;
 }
 
 .contact{
@@ -209,11 +383,12 @@ h2 span{
 
 footer{
     padding:24px;
-    text-align:center;
     color:var(--muted);
+    text-align:center;
 }
 
 @media(max-width:750px){
+
     header{
         flex-wrap:wrap;
     }
@@ -223,17 +398,29 @@ footer{
         width:100%;
         justify-content:center;
         gap:14px;
-        font-size:13px;
     }
 
-    .hero{
+    .hero,
+    .about-grid{
         grid-template-columns:1fr;
     }
 
     .profile{
-        max-width:450px;
         width:100%;
+        max-width:450px;
         margin:auto;
+    }
+
+    .tools-grid{
+        grid-template-columns:repeat(
+        auto-fit,minmax(220px,1fr));
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    *{
+        transition:none!important;
+        scroll-behavior:auto!important;
     }
 }
 </style>
@@ -242,21 +429,24 @@ footer{
 <body>
 
 <header>
+
     <div class="logo">
         CREATIVE <span>ABHIJEET.</span>
     </div>
 
     <nav>
         <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#tools">Software</a>
         <a href="#graphics">Graphics</a>
         <a href="#videos">Videos</a>
-        <a href="#about">About</a>
         <a href="#contact">Contact</a>
     </nav>
 
     <button id="theme" onclick="toggleTheme()">
         Light Mode
     </button>
+
 </header>
 
 <main>
@@ -273,25 +463,233 @@ footer{
         </h1>
 
         <p>
-            Graphic Designer &amp; Video Editor.<br>
-            Turning ideas into impactful visuals.
+            Graphic Designer | Video Editor |
+            AI Creative Artist
         </p>
 
-        <a href="#graphics" class="btn">
+        <a class="btn" href="#graphics">
             Explore My Work
         </a>
     </div>
 
     <div class="profile">
         <img src="./profile.png"
-             alt="Abhijeet - Graphic Designer and Video Editor">
+             alt="Abhijeet Vilas Sonawane">
     </div>
 
 </div>
 
 <div class="strip">
-    GRAPHIC DESIGN ✳ VIDEO EDITING ✳ MOTION GRAPHICS
+    GRAPHIC DESIGN ✳ VIDEO EDITING ✳ AI CREATIVITY
 </div>
+
+<section id="about">
+
+    <h2>About <span>Me.</span></h2>
+
+    <div class="about-grid">
+
+        <div class="about-content">
+
+            <h3>Abhijeet Vilas Sonawane</h3>
+
+            <div class="role">
+                Graphic Designer | Video Editor |
+                AI Creative Artist
+            </div>
+
+            <p>
+                I'm a passionate creative professional
+                with 3.5 years of experience in graphic
+                design and video editing. I specialize
+                in social media creatives, Amazon
+                listing images, A+ content, product
+                packaging, brand identity, podcasts
+                and cinematic videos.
+            </p>
+
+            <p>
+                I combine creative thinking,
+                technical expertise and AI-powered
+                tools to create engaging visual
+                experiences and bring ideas to life.
+            </p>
+
+        </div>
+
+        <div class="experience">
+            <strong>3.5</strong>
+            <p>Years of Experience</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="tools">
+
+    <h2>My Creative <span>Tools.</span></h2>
+
+    <div class="tools-grid">
+
+        <div class="tool-card primary">
+
+            <div class="tool-icon ps">Ps</div>
+
+            <span class="expertise-label">
+                PRIMARY EXPERTISE
+            </span>
+
+            <h3>Adobe Photoshop</h3>
+
+            <p>
+                Social media creatives, Amazon main
+                images, A+ content, YouTube thumbnails
+                and product advertising designs.
+            </p>
+
+        </div>
+
+        <div class="tool-card">
+
+            <div class="tool-icon ai">Ai</div>
+
+            <h3>Adobe Illustrator</h3>
+
+            <p>
+                Packaging and box designs, brand logos,
+                brand identity, booklets and brochures.
+            </p>
+
+        </div>
+
+        <div class="tool-card">
+
+            <div class="tool-icon pr">Pr</div>
+
+            <h3>Adobe Premiere Pro</h3>
+
+            <p>
+                Full-length podcast editing, footage
+                sequencing, podcast reels, animated
+                reels and video colour correction.
+            </p>
+
+        </div>
+
+        <div class="tool-card">
+
+            <div class="tool-icon lr">Lr</div>
+
+            <h3>Adobe Lightroom</h3>
+
+            <p>
+                Photo colour correction, professional
+                retouching, touch-ups and
+                image enhancement.
+            </p>
+
+        </div>
+
+        <div class="tool-card">
+
+            <div class="tool-icon genai">AI✦</div>
+
+            <h3>Generative AI</h3>
+
+            <p>
+                AI image generation, AI video
+                creation, visual concepts and
+                AI-powered creative content.
+            </p>
+
+        </div>
+
+        <div class="tool-card">
+
+            <div class="tool-icon canva">
+                Canva
+            </div>
+
+            <h3>Canva</h3>
+
+            <p>
+                Creative poster designs
+                and promotional visuals.
+            </p>
+
+        </div>
+
+        <div class="tool-card">
+
+            <div class="tool-icon capcut">
+
+                <svg width="56" height="56"
+                     viewBox="0 0 64 64"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="6"
+                     stroke-linecap="round"
+                     aria-hidden="true">
+
+                    <path d="M12 12H52V20L12 44V52H52"/>
+                    <path d="M12 20L52 44"/>
+
+                </svg>
+
+            </div>
+
+            <h3>CapCut Mobile</h3>
+
+            <p>
+                Creative reel editing, short-form
+                videos, smooth transitions and
+                engaging mobile edits.
+            </p>
+
+        </div>
+
+        <div class="tool-card">
+
+            <div class="tool-icon iphone">
+
+                <svg width="47" height="66"
+                     viewBox="0 0 44 64"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="3"
+                     aria-hidden="true">
+
+                    <rect x="6" y="2"
+                          width="32" height="60"
+                          rx="8"/>
+
+                    <rect x="16" y="7"
+                          width="12" height="3"
+                          rx="1"/>
+
+                    <circle cx="22" cy="31" r="8"/>
+
+                    <circle cx="22" cy="31" r="3"/>
+
+                    <path d="M17 56H27"/>
+
+                </svg>
+
+            </div>
+
+            <h3>iPhone Cinematography</h3>
+
+            <p>
+                Cinematic shoots, creative framing,
+                visual storytelling and mobile filmmaking.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
 
 <section id="graphics">
 
@@ -300,24 +698,38 @@ footer{
     <div class="gallery">
 
         <div class="card">
-            <div class="preview">
-                Portfolio Coming Soon
-            </div>
+            <div class="preview">Coming Soon</div>
             <h3>Social Media Creatives</h3>
         </div>
 
         <div class="card">
-            <div class="preview">
-                Portfolio Coming Soon
-            </div>
-            <h3>Product Advertising</h3>
+            <div class="preview">Coming Soon</div>
+            <h3>Amazon Main Images &amp; A+ Content</h3>
         </div>
 
         <div class="card">
-            <div class="preview">
-                Portfolio Coming Soon
-            </div>
-            <h3>Amazon Listing &amp; A+ Designs</h3>
+            <div class="preview">Coming Soon</div>
+            <h3>Packaging &amp; Box Design</h3>
+        </div>
+
+        <div class="card">
+            <div class="preview">Coming Soon</div>
+            <h3>Logo &amp; Brand Identity</h3>
+        </div>
+
+        <div class="card">
+            <div class="preview">Coming Soon</div>
+            <h3>YouTube Thumbnails</h3>
+        </div>
+
+        <div class="card">
+            <div class="preview">Coming Soon</div>
+            <h3>Brochures &amp; Booklets</h3>
+        </div>
+
+        <div class="card">
+            <div class="preview">Coming Soon</div>
+            <h3>AI-Generated Images</h3>
         </div>
 
     </div>
@@ -331,34 +743,36 @@ footer{
     <div class="gallery">
 
         <div class="card">
-            <div class="preview">Video Coming Soon</div>
-            <h3>Product Commercials</h3>
+            <div class="preview">Coming Soon</div>
+            <h3>Full-Length Podcasts</h3>
         </div>
 
         <div class="card">
-            <div class="preview">Video Coming Soon</div>
-            <h3>Instagram Reels</h3>
+            <div class="preview">Coming Soon</div>
+            <h3>Podcast Reels</h3>
         </div>
 
         <div class="card">
-            <div class="preview">Video Coming Soon</div>
-            <h3>Motion Graphics</h3>
+            <div class="preview">Coming Soon</div>
+            <h3>Animated Reels</h3>
+        </div>
+
+        <div class="card">
+            <div class="preview">Coming Soon</div>
+            <h3>AI-Generated Videos</h3>
+        </div>
+
+        <div class="card">
+            <div class="preview">Coming Soon</div>
+            <h3>Colour Correction</h3>
+        </div>
+
+        <div class="card">
+            <div class="preview">Coming Soon</div>
+            <h3>iPhone Cinematic Shoots</h3>
         </div>
 
     </div>
-
-</section>
-
-<section id="about">
-
-    <h2>About <span>Me.</span></h2>
-
-    <p class="about">
-        Hi, I'm Abhijeet, a creative graphic
-        designer and video editor passionate
-        about visual storytelling and creating
-        impactful digital experiences.
-    </p>
 
 </section>
 
@@ -366,7 +780,9 @@ footer{
 
     <h2>Let's Create Something Great.</h2>
 
-    <p>Open to creative collaborations.</p>
+    <p>
+        Open to creative projects and collaborations.
+    </p>
 
 </section>
 
@@ -377,13 +793,17 @@ footer{
 </footer>
 
 <script>
+
 function toggleTheme(){
+
     const light =
         document.body.classList.toggle("light");
 
     document.getElementById("theme").textContent =
         light ? "Dark Mode" : "Light Mode";
+
 }
+
 </script>
 
 </body>
