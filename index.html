@@ -1,716 +1,174 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creative Abhijeet | Portfolio</title>
-
 <style>
-:root{
---bg:#171717;
---text:#fff;
---accent:#D5FF3F;
---card:#242424;
---muted:#bcbcbc;
---line:#383838;
-}
-
-body.light{
---bg:#f5f5ed;
---text:#171717;
---accent:#739900;
---card:#fff;
---muted:#555;
---line:#ddd;
-}
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-scroll-behavior:smooth;
-}
-
-body{
-background:var(--bg);
-color:var(--text);
-font-family:Arial,sans-serif;
-transition:.3s;
-}
-
-header{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:20px;
-padding:22px 6%;
-position:sticky;
-top:0;
-background:var(--bg);
-border-bottom:1px solid var(--line);
-z-index:100;
-}
-
-.logo{
-font-size:22px;
-font-weight:900;
-}
-
-.logo span,h2 span,.hero h1 span{
-color:var(--accent);
-}
-
-nav{
-display:flex;
-gap:18px;
-flex-wrap:wrap;
-}
-
-nav a{
-color:var(--text);
-text-decoration:none;
-font-weight:bold;
-font-size:14px;
-}
-
-nav a:hover{
-color:var(--accent);
-}
-
-button{
-cursor:pointer;
-background:var(--card);
-color:var(--text);
-border:1px solid var(--line);
-padding:12px 16px;
-border-radius:30px;
-}
-
-.hero{
-min-height:80vh;
-display:grid;
-grid-template-columns:1fr 1fr;
-align-items:center;
-gap:45px;
-padding:60px 7%;
-}
-
-.hero h1{
-font-size:clamp(44px,7vw,105px);
-font-weight:900;
-line-height:1;
-letter-spacing:-.055em;
-}
-
-.hero p{
-color:var(--muted);
-line-height:1.7;
-font-size:19px;
-margin:25px 0;
-}
-
-.profile{
-display:flex;
-justify-content:center;
-align-items:flex-end;
-background:#D5FF3F;
-border-radius:40% 40% 25px 25px;
-overflow:hidden;
-}
-
-.profile img{
-width:100%;
-height:auto;
-max-height:550px;
-object-fit:contain;
-object-position:bottom;
-display:block;
-}
-
-.btn{
-display:inline-block;
-padding:15px 28px;
-background:#D5FF3F;
-color:#171717;
-font-weight:bold;
-border-radius:30px;
-text-decoration:none;
-}
-
-.strip{
-background:#D5FF3F;
-color:#171717;
-text-align:center;
-padding:20px;
-font-weight:900;
-letter-spacing:1px;
-}
-
-section{
-padding:75px 7%;
-scroll-margin-top:130px;
-}
-
-h2{
-font-size:clamp(32px,5vw,65px);
-margin-bottom:30px;
-letter-spacing:-.04em;
-}
-
-.about-grid{
-display:grid;
-grid-template-columns:1.5fr 1fr;
-gap:40px;
-align-items:center;
-}
-
-.about-content h3{
-font-size:32px;
-margin-bottom:18px;
-}
-
-.about-content p{
-font-size:18px;
-line-height:1.9;
-color:var(--muted);
-}
-
-.role{
-color:var(--accent);
-font-weight:bold;
-margin-bottom:20px;
-}
-
-.experience{
-background:#D5FF3F;
-color:#171717;
-border-radius:24px;
-padding:35px;
-text-align:center;
-}
-
-.experience strong{
-display:block;
-font-size:clamp(65px,10vw,130px);
-font-weight:900;
-}
-
-.experience p{
-font-size:22px;
-font-weight:bold;
-}
-
-.gallery,.tools-grid,.contact-grid{
-display:grid;
-grid-template-columns:
-repeat(auto-fit,minmax(240px,1fr));
-gap:25px;
-}
-
-.card,.tool-card{
-background:var(--card);
-border:1px solid var(--line);
-border-radius:20px;
-overflow:hidden;
-transition:.35s;
-}
-
-.card:hover,.tool-card:hover{
-transform:translateY(-7px);
-border-color:var(--accent);
-}
-
-.preview{
-aspect-ratio:16/10;
-display:flex;
-justify-content:center;
-align-items:center;
-color:var(--muted);
-}
-
-.card h3{
-padding:22px;
-}
-
-.tool-card{
-padding:28px;
-perspective:600px;
-}
-
-.tool-icon{
-width:94px;
-height:94px;
-display:flex;
-justify-content:center;
-align-items:center;
-margin:12px auto 30px;
-border-radius:21px;
-font-size:38px;
-font-weight:900;
-transform:rotateX(12deg) rotateY(-15deg);
-box-shadow:
-5px 7px 0 var(--depth),
-9px 13px 0 var(--depth),
-12px 19px 24px #00000045,
-inset 1px 2px 2px #ffffff44;
-transition:.4s;
-border:1px solid #ffffff35;
-}
-
-.tool-card:hover .tool-icon{
-transform:translateY(-12px)
-rotateX(0deg) rotateY(12deg);
-}
-
-.tool-card h3{
-margin-bottom:12px;
-font-size:21px;
-}
-
-.tool-card p{
-color:var(--muted);
-font-size:15px;
-line-height:1.8;
-}
-
-.ps,.lr{
-background:#001e36;
-color:#31a8ff;
---depth:#00588c;
-}
-
-.ai{
-background:#301500;
-color:#ff9a00;
---depth:#773a00;
-}
-
-.pr{
-background:#17052d;
-color:#9999ff;
---depth:#41418d;
-}
-
-.canva{
-background:linear-gradient(
-135deg,#00c4cc,#7d2ae8);
-color:white;
---depth:#5340ad;
-font-size:23px;
-font-style:italic;
-}
-
-.capcut{
-background:#fff;
-color:#171717;
---depth:#888;
-}
-
-.iphone{
-background:linear-gradient(
-135deg,#606060,#171717);
-color:white;
---depth:#080808;
-}
-
-.genai{
-background:#D5FF3F;
-color:#171717;
---depth:#789700;
-}
-
-.primary{
-border:2px solid var(--accent);
-}
-
-.expertise-label{
-display:inline-block;
-background:#D5FF3F;
-color:#171717;
-border-radius:20px;
-padding:7px 12px;
-font-size:11px;
-font-weight:bold;
-margin-bottom:12px;
-}
-
-.contact{
-background:#D5FF3F;
-color:#171717;
-text-align:center;
-}
-
-.contact-grid{
-margin-top:35px;
-}
-
-.contact-card{
-background:#171717;
-color:#fff;
-padding:25px 15px;
-text-decoration:none;
-border-radius:15px;
-overflow-wrap:anywhere;
-transition:.3s;
-}
-
-.contact-card h3{
-color:#D5FF3F;
-margin-bottom:12px;
-}
-
-.contact-card:hover{
-transform:translateY(-6px);
-box-shadow:0 12px 20px #00000025;
-}
-
-footer{
-padding:25px;
-text-align:center;
-color:var(--muted);
-}
-
-@media(max-width:750px){
-header{
-flex-wrap:wrap;
-}
-nav{
-order:3;
-width:100%;
-justify-content:center;
-gap:14px;
-}
-.hero,.about-grid{
-grid-template-columns:1fr;
-}
-.profile{
-width:100%;
-max-width:450px;
-margin:auto;
-}
-}
-
-@media(prefers-reduced-motion:reduce){
-*{
-transition:none!important;
-scroll-behavior:auto!important;
-}
-}
+:root{--bg:#171717;--text:#fff;--accent:#d5ff3f;--card:#242424;--muted:#bcbcbc;--line:#383838}
+body.light{--bg:#f5f5ed;--text:#171717;--accent:#739900;--card:#fff;--muted:#555;--line:#ddd}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:background .3s,color .3s}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 6%;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:20}
+.logo{font-size:22px;font-weight:900}.logo span,h2 span,.hero h1 span{color:var(--accent)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--text);text-decoration:none;font-weight:bold;font-size:14px}nav a:hover{color:var(--accent)}
+button{font:inherit;cursor:pointer;color:var(--text);background:var(--card);border:1px solid var(--line);padding:12px 16px;border-radius:30px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.hero{min-height:80vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:45px;padding:60px 7%}.hero h1{font-size:clamp(44px,7vw,105px);font-weight:900;line-height:1;letter-spacing:-.055em}.hero p{color:var(--muted);line-height:1.7;font-size:19px;margin:25px 0}
+.profile{display:flex;justify-content:center;align-items:flex-end;background:#d5ff3f;border-radius:40% 40% 25px 25px;overflow:hidden}.profile img{width:100%;height:auto;max-height:550px;object-fit:contain;object-position:bottom;display:block}
+.btn{display:inline-block;padding:15px 28px;background:#d5ff3f;color:#171717;font-weight:bold;border-radius:30px;text-decoration:none}
+.strip{background:#d5ff3f;color:#171717;text-align:center;padding:20px;font-weight:900;letter-spacing:1px}
+section{padding:75px 7%;scroll-margin-top:135px}h2{font-size:clamp(32px,5vw,65px);margin-bottom:30px;letter-spacing:-.04em}
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}.about-content h3{font-size:32px;margin-bottom:18px}.about-content p{font-size:18px;line-height:1.9;color:var(--muted)}.role{color:var(--accent);font-weight:bold;margin-bottom:20px}
+.experience{background:#d5ff3f;color:#171717;border-radius:24px;padding:35px;text-align:center}.experience strong{display:block;font-size:clamp(65px,10vw,130px);font-weight:900}.experience p{font-size:22px;font-weight:bold}
+.tools-grid,.contact-grid,.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px}
+.tool-card,.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.35s}.tool-card{padding:28px;perspective:600px}
+.tool-card:hover,.card:hover{transform:translateY(-7px);border-color:var(--accent)}
+.tool-icon{width:94px;height:94px;display:flex;justify-content:center;align-items:center;margin:12px auto 30px;border-radius:21px;font-size:38px;font-weight:900;transform:rotateX(12deg) rotateY(-15deg);box-shadow:5px 7px 0 var(--depth),9px 13px 0 var(--depth),12px 19px 24px #0005,inset 1px 2px 2px #fff4;transition:.4s;border:1px solid #fff5}
+.tool-card:hover .tool-icon{transform:translateY(-12px) rotateY(12deg)}
+.tool-card h3{margin-bottom:12px;font-size:21px}.tool-card p{color:var(--muted);font-size:15px;line-height:1.8}
+.ps,.lr{background:#001e36;color:#31a8ff;--depth:#00588c}.ai{background:#301500;color:#ff9a00;--depth:#773a00}.pr{background:#17052d;color:#9999ff;--depth:#41418d}.canva{background:linear-gradient(135deg,#00c4cc,#7d2ae8);color:white;--depth:#5340ad;font-size:23px;font-style:italic}.capcut{background:#fff;color:#171717;--depth:#888}.iphone{background:linear-gradient(135deg,#606060,#171717);color:white;--depth:#080808}.genai{background:#d5ff3f;color:#171717;--depth:#789700}
+.primary{border:2px solid var(--accent)}.expertise-label{display:inline-block;background:#d5ff3f;color:#171717;border-radius:20px;padding:7px 12px;font-size:11px;font-weight:bold;margin-bottom:12px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}.filter{font-size:13px;font-weight:bold}.filter.active{background:#d5ff3f;border-color:#d5ff3f;color:#171717}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:24px;align-items:start}
+.project{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;padding:0;text-align:left;color:var(--text);width:100%;transition:transform .25s,border-color .25s;display:block}
+.project:hover{transform:translateY(-5px);border-color:var(--accent)}
+.thumb{position:relative;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#101010;overflow:hidden}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.project-label{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:15px;font-weight:bold;font-size:14px}
+.slide-badge{position:absolute;right:10px;top:10px;background:#171717dd;color:white;border-radius:20px;padding:7px 10px;font-size:12px}
+.gallery-message{color:var(--muted);padding:24px 0;line-height:1.6}
+#viewer{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;background:#101010f7;color:white;border:0;padding:20px;z-index:100}
+#viewer::backdrop{background:#080808e8}
+.viewer-wrap{height:100%;display:flex;flex-direction:column;max-width:1300px;margin:auto;gap:15px}
+.viewer-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.viewer-head h3{font-size:18px}
+.viewer-stage{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.viewer-stage img{width:100%;height:100%;max-height:78vh;object-fit:contain}
+.viewer-controls{display:flex;gap:12px;align-items:center;justify-content:center}.viewer-button{background:#2a2a2a;color:white;border:1px solid #444;border-radius:50%;font-size:20px;min-width:44px;height:44px;padding:0}.viewer-button:disabled{opacity:.25;cursor:default}
+.preview{aspect-ratio:16/10;display:flex;justify-content:center;align-items:center;color:var(--muted)}.card h3{padding:22px}
+.contact{background:#d5ff3f;color:#171717;text-align:center}.contact-grid{margin-top:35px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.contact-card{background:#171717;color:#fff;padding:25px 15px;text-decoration:none;border-radius:15px;overflow-wrap:anywhere;transition:.3s}.contact-card h3{color:#d5ff3f;margin-bottom:12px}.contact-card:hover{transform:translateY(-6px);box-shadow:0 12px 20px #0004}
+footer{padding:25px;text-align:center;color:var(--muted)}
+@media(max-width:750px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:center;gap:14px}.hero,.about-grid{grid-template-columns:1fr}.profile{width:100%;max-width:450px;margin:auto}section{padding:55px 5%}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.project-label{font-size:12px;padding:12px}.viewer-stage{gap:6px}.viewer-button{width:36px;min-width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="logo">
-CREATIVE <span>ABHIJEET.</span>
-</div>
-
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#tools">Software</a>
-<a href="#graphics">Graphics</a>
-<a href="#videos">Videos</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<button id="theme" onclick="toggleTheme()">
-Light Mode
-</button>
+<div class="logo">CREATIVE <span>ABHIJEET.</span></div>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#tools">Software</a><a href="#graphics">Graphics</a><a href="#videos">Videos</a><a href="#contact">Contact</a></nav>
+<button id="theme" type="button">Light Mode</button>
 </header>
-
 <main>
-
 <div class="hero" id="home">
-
-<div>
-<p>HELLO, I'M ABHIJEET</p>
-
-<h1>
-I DESIGN.<br>
-<span>I EDIT.</span><br>
-I CREATE.
-</h1>
-
-<p>
-Graphic Designer | Video Editor |
-AI Creative Artist
-</p>
-
-<a class="btn" href="#graphics">
-Explore My Work
-</a>
+<div><p>HELLO, I'M ABHIJEET</p><h1>I DESIGN.<br><span>I EDIT.</span><br>I CREATE.</h1><p>Graphic Designer | Video Editor | AI Creative Artist</p><a class="btn" href="#graphics">Explore My Work</a></div>
+<div class="profile"><img src="./profile.png" alt="Abhijeet Vilas Sonawane"></div>
 </div>
-
-<div class="profile">
-<img src="./profile.png"
-alt="Abhijeet Vilas Sonawane">
-</div>
-
-</div>
-
-<div class="strip">
-GRAPHIC DESIGN ✳ VIDEO EDITING ✳ AI CREATIVITY
-</div>
-
-<section id="about">
-
-<h2>About <span>Me.</span></h2>
-
-<div class="about-grid">
-
-<div class="about-content">
-
-<h3>Abhijeet Vilas Sonawane</h3>
-
-<div class="role">
-Graphic Designer | Video Editor |
-AI Creative Artist
-</div>
-
-<p>
-I'm a passionate creative professional with
-3.5 years of experience in graphic design and
-video editing. I specialize in social media
-creatives, Amazon listing images, A+ content,
-product packaging, brand identity, podcasts
-and cinematic videos.
-</p>
-
-<p>
-I combine creative thinking, technical expertise
-and AI-powered tools to create engaging visual
-experiences and bring ideas to life.
-</p>
-
-</div>
-
-<div class="experience">
-<strong>3.5</strong>
-<p>Years of Experience</p>
-</div>
-
-</div>
+<div class="strip">GRAPHIC DESIGN ✳ VIDEO EDITING ✳ AI CREATIVITY</div>
+<section id="about"><h2>About <span>Me.</span></h2>
+<div class="about-grid"><div class="about-content"><h3>Abhijeet Vilas Sonawane</h3><div class="role">Graphic Designer | Video Editor | AI Creative Artist</div><p>I'm a passionate creative professional with 3.5 years of experience in graphic design and video editing. I specialize in social media creatives, Amazon listing images, A+ content, product packaging, brand identity, podcasts and cinematic videos.</p><p>I combine creative thinking, technical expertise and AI-powered tools to create engaging visual experiences and bring ideas to life.</p></div><div class="experience"><strong>3.5</strong><p>Years of Experience</p></div></div>
 </section>
-
-<section id="tools">
-
-<h2>My Creative <span>Tools.</span></h2>
-
-<div class="tools-grid">
-
-<div class="tool-card primary">
-<div class="tool-icon ps">Ps</div>
-<span class="expertise-label">
-PRIMARY EXPERTISE
-</span>
-<h3>Adobe Photoshop</h3>
-<p>Social media creatives, Amazon main images,
-A+ content, YouTube thumbnails and
-product advertising designs.</p>
-</div>
-
-<div class="tool-card">
-<div class="tool-icon ai">Ai</div>
-<h3>Adobe Illustrator</h3>
-<p>Packaging and box designs, brand logos,
-brand identity, booklets and brochures.</p>
-</div>
-
-<div class="tool-card">
-<div class="tool-icon pr">Pr</div>
-<h3>Adobe Premiere Pro</h3>
-<p>Full-length podcast editing, footage sequencing,
-podcast reels, animated reels and
-video colour correction.</p>
-</div>
-
-<div class="tool-card">
-<div class="tool-icon lr">Lr</div>
-<h3>Adobe Lightroom</h3>
-<p>Photo colour correction, professional retouching,
-touch-ups and image enhancement.</p>
-</div>
-
-<div class="tool-card">
-<div class="tool-icon genai">AI✦</div>
-<h3>Generative AI</h3>
-<p>AI image generation, AI video creation,
-visual concepts and AI-powered creative content.</p>
-</div>
-
-<div class="tool-card">
-<div class="tool-icon canva">Canva</div>
-<h3>Canva</h3>
-<p>Creative poster designs and promotional visuals.</p>
-</div>
-
-<div class="tool-card">
-<div class="tool-icon capcut">
-<svg width="56" height="56"
-viewBox="0 0 64 64"
-fill="none"
-stroke="currentColor"
-stroke-width="6"
-stroke-linecap="round"
-aria-hidden="true">
-<path d="M12 12H52V20L12 44V52H52"/>
-<path d="M12 20L52 44"/>
-</svg>
-</div>
-<h3>CapCut Mobile</h3>
-<p>Creative reel editing, short-form videos,
-smooth transitions and engaging mobile edits.</p>
-</div>
-
-<div class="tool-card">
-<div class="tool-icon iphone">
-<svg width="47" height="66"
-viewBox="0 0 44 64"
-fill="none"
-stroke="currentColor"
-stroke-width="3"
-aria-hidden="true">
-<rect x="6" y="2"
-width="32" height="60" rx="8"/>
-<rect x="16" y="7"
-width="12" height="3" rx="1"/>
-<circle cx="22" cy="31" r="8"/>
-<circle cx="22" cy="31" r="3"/>
-<path d="M17 56H27"/>
-</svg>
-</div>
-<h3>iPhone Cinematography</h3>
-<p>Cinematic shoots, creative framing,
-visual storytelling and mobile filmmaking.</p>
-</div>
-
-</div>
-</section>
-
-<section id="graphics">
-
-<h2>Graphic <span>Design.</span></h2>
-
-<div class="gallery" id="graphicGallery"></div>
-
-</section>
-
-<section id="videos">
-
-<h2>Video <span>Editing.</span></h2>
-
-<div class="gallery" id="videoGallery"></div>
-
-</section>
-
-<section id="contact" class="contact">
-
-<h2>Let's Work Together.</h2>
-
-<p>Have a creative project in mind? Let's connect.</p>
-
+<section id="tools"><h2>My Creative <span>Tools.</span></h2><div class="tools-grid">
+<div class="tool-card primary"><div class="tool-icon ps">Ps</div><span class="expertise-label">PRIMARY EXPERTISE</span><h3>Adobe Photoshop</h3><p>Social media creatives, Amazon main images, A+ content, YouTube thumbnails and product advertising designs.</p></div>
+<div class="tool-card"><div class="tool-icon ai">Ai</div><h3>Adobe Illustrator</h3><p>Packaging and box designs, brand logos, brand identity, booklets and brochures.</p></div>
+<div class="tool-card"><div class="tool-icon pr">Pr</div><h3>Adobe Premiere Pro</h3><p>Full-length podcast editing, footage sequencing, podcast reels, animated reels and video colour correction.</p></div>
+<div class="tool-card"><div class="tool-icon lr">Lr</div><h3>Adobe Lightroom</h3><p>Photo colour correction, professional retouching, touch-ups and image enhancement.</p></div>
+<div class="tool-card"><div class="tool-icon genai">AI✦</div><h3>Generative AI</h3><p>AI image generation, AI video creation, visual concepts and AI-powered creative content.</p></div>
+<div class="tool-card"><div class="tool-icon canva">Canva</div><h3>Canva</h3><p>Creative poster designs and promotional visuals.</p></div>
+<div class="tool-card"><div class="tool-icon capcut"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M12 12H52V20L12 44V52H52"/><path d="M12 20L52 44"/></svg></div><h3>CapCut Mobile</h3><p>Creative reel editing, short-form videos, smooth transitions and engaging mobile edits.</p></div>
+<div class="tool-card"><div class="tool-icon iphone"><svg width="47" height="66" viewBox="0 0 44 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="6" y="2" width="32" height="60" rx="8"/><rect x="16" y="7" width="12" height="3" rx="1"/><circle cx="22" cy="31" r="8"/><circle cx="22" cy="31" r="3"/><path d="M17 56H27"/></svg></div><h3>iPhone Cinematography</h3><p>Cinematic shoots, creative framing, visual storytelling and mobile filmmaking.</p></div>
+</div></section>
+<section id="graphics"><h2>Graphic <span>Design.</span></h2><div id="filters" class="filters" aria-label="Design categories"></div><div id="graphicGallery" class="gallery"></div><p id="galleryMessage" class="gallery-message" role="status"></p></section>
+<section id="videos"><h2>Video <span>Editing.</span></h2><div class="video-grid" id="videoGallery"></div></section>
+<section id="contact" class="contact"><h2>Let's Work Together.</h2><p>Have a creative project in mind? Let's connect.</p>
 <div class="contact-grid">
-
-<a class="contact-card"
-href="tel:+918104418603">
-<h3>☎ Call Me</h3>
-<p>+91 8104418603</p>
-</a>
-
-<a class="contact-card"
-href="https://wa.me/918104418603"
-target="_blank" rel="noopener noreferrer">
-<h3>WhatsApp</h3>
-<p>Chat With Me</p>
-</a>
-
-<a class="contact-card"
-href="mailto:sonawaneabhijeet657@gmail.com">
-<h3>Email Me</h3>
-<p>sonawaneabhijeet657@gmail.com</p>
-</a>
-
-<a class="contact-card"
-href="https://www.instagram.com/creative_eye2694/"
-target="_blank" rel="noopener noreferrer">
-<h3>Instagram</h3>
-<p>@creative_eye2694</p>
-</a>
-
-<a class="contact-card"
-href="https://www.linkedin.com/in/abhijeet-sonawane-66a0a4301/"
-target="_blank" rel="noopener noreferrer">
-<h3>LinkedIn</h3>
-<p>Abhijeet Sonawane</p>
-</a>
-
-<a class="contact-card"
-href="https://www.youtube.com/@hariomsonawanevlog0928"
-target="_blank" rel="noopener noreferrer">
-<h3>YouTube</h3>
-<p>Watch My Creative Videos</p>
-</a>
-
-</div>
-</section>
-
-</main>
-
-<footer>
-© Creative Abhijeet
-</footer>
-
+<a class="contact-card" href="tel:+918104418603"><h3>☎ Call Me</h3><p>+91 8104418603</p></a>
+<a class="contact-card" href="https://wa.me/918104418603" target="_blank" rel="noopener noreferrer"><h3>WhatsApp</h3><p>Chat With Me</p></a>
+<a class="contact-card" href="mailto:sonawaneabhijeet657@gmail.com"><h3>Email Me</h3><p>sonawaneabhijeet657@gmail.com</p></a>
+<a class="contact-card" href="https://www.instagram.com/creative_eye2694/" target="_blank" rel="noopener noreferrer"><h3>Instagram</h3><p>@creative_eye2694</p></a>
+<a class="contact-card" href="https://www.linkedin.com/in/abhijeet-sonawane-66a0a4301/" target="_blank" rel="noopener noreferrer"><h3>LinkedIn</h3><p>Abhijeet Sonawane</p></a>
+<a class="contact-card" href="https://www.youtube.com/@hariomsonawanevlog0928" target="_blank" rel="noopener noreferrer"><h3>YouTube</h3><p>Watch My Creative Videos</p></a>
+</div></section>
+</main><footer>© Creative Abhijeet</footer>
+<dialog id="viewer" aria-label="Design preview"><div class="viewer-wrap">
+<div class="viewer-head"><h3 id="viewerTitle"></h3><button id="closeViewer" class="viewer-button" aria-label="Close preview" type="button">×</button></div>
+<div class="viewer-stage"><button id="previous" class="viewer-button" aria-label="Previous image" type="button">‹</button><img id="viewerImage" alt=""><button id="next" class="viewer-button" aria-label="Next image" type="button">›</button></div>
+<div class="viewer-controls"><span id="viewerCount"></span></div>
+</div></dialog>
 <script>
-function toggleTheme(){
-const light = document.body.classList.toggle("light");
-document.getElementById("theme").textContent =
-light ? "Dark Mode" : "Light Mode";
-}
-
-const graphicProjects = [
-"Social Media Creatives",
-"Amazon Main Images & A+ Content",
-"Packaging & Box Design",
-"Logo & Brand Identity",
-"YouTube Thumbnails",
-"Brochures & Booklets",
-"AI-Generated Images"
-];
-
-const videoProjects = [
-"Full-Length Podcasts",
-"Podcast Reels",
-"Animated Reels",
-"AI-Generated Videos",
-"Colour Correction",
-"iPhone Cinematic Shoots"
-];
-
-function createGallery(id, projects){
-const gallery = document.getElementById(id);
-
-projects.forEach(title => {
-const card = document.createElement("div");
-card.className = "card";
-
-const preview = document.createElement("div");
-preview.className = "preview";
-preview.textContent = "Coming Soon";
-
-const heading = document.createElement("h3");
-heading.textContent = title;
-
-card.append(preview, heading);
-gallery.appendChild(card);
+document.getElementById("theme").addEventListener("click",function(){
+const light=document.body.classList.toggle("light");this.textContent=light?"Dark Mode":"Light Mode";
 });
+const categories={social:"Social Media",carousel:"Carousels",amazon:"Amazon Main Images",aplus:"Amazon A+ Content",packaging:"Packaging",logo:"Logo Design",thumbnail:"YouTube Thumbnails",brochure:"Brochures & Booklets",ai:"AI Visuals"};
+const names={social:"Social Media Design",carousel:"Carousel Project",amazon:"Amazon Main Images",aplus:"Amazon A+ Project",packaging:"Packaging Design",logo:"Logo Design",thumbnail:"YouTube Thumbnail",brochure:"Brochure & Booklet",ai:"AI Visual"};
+const initialFiles=["social-01.jpg.jpg","social-02.jpg.jpg","social-03.jpg.jpg","social-04.jpg.png","social-05.jpg.jpg","social-06.jpg.jpg","social-07.jpg.png","social-08.jpg.jpg"];
+const imageUrl=path=>path.split("/").map(encodeURIComponent).join("/");
+function organize(paths){
+ const map=new Map();
+ for(const path of paths){
+  if(!/\.(jpe?g|png|webp|avif|gif)$/i.test(path))continue;
+  const basename=path.split("/").pop();
+  const stem=basename.replace(/(?:\.(?:jpe?g|png|webp|avif|gif))+$/i,"");
+  const match=stem.match(/^(social|carousel|amazon|aplus|packaging|logo|thumbnail|brochure|ai)-(\d+)(?:-slide-(\d+))?$/i);
+  if(!match)continue;
+  const kind=match[1].toLowerCase(),id=Number(match[2]),slide=Number(match[3]||1);
+  const key=kind+"-"+id;
+  if(!map.has(key))map.set(key,{kind,id,title:names[kind]+" "+String(id).padStart(2,"0"),slides:[]});
+  const item=map.get(key);
+  if(!item.slides.some(s=>s.number===slide))item.slides.push({path,number:slide});
+ }
+ return [...map.values()].map(p=>({...p,slides:p.slides.sort((a,b)=>a.number-b.number)})).sort((a,b)=>Object.keys(categories).indexOf(a.kind)-Object.keys(categories).indexOf(b.kind)||a.id-b.id);
 }
-
-createGallery("graphicGallery", graphicProjects);
-createGallery("videoGallery", videoProjects);
+let projects=organize(initialFiles),selected="all",viewSlides=[],viewTitle="",viewIndex=0;
+const gallery=document.getElementById("graphicGallery"),filters=document.getElementById("filters"),message=document.getElementById("galleryMessage");
+function render(){
+ filters.replaceChildren();
+ for(const [key,label] of [["all","All Work"],...Object.entries(categories)]){
+  const button=document.createElement("button");button.type="button";button.className="filter"+(selected===key?" active":"");button.setAttribute("aria-pressed",String(selected===key));button.textContent=label;
+  button.onclick=()=>{selected=key;render()};filters.append(button);
+ }
+ gallery.replaceChildren();
+ const shown=projects.filter(p=>selected==="all"||p.kind===selected);
+ message.textContent=shown.length?"":"Projects coming soon.";
+ for(const item of shown){
+  const button=document.createElement("button");button.type="button";button.className="project";button.setAttribute("aria-label","View "+item.title);
+  const thumb=document.createElement("div");thumb.className="thumb";
+  const img=document.createElement("img");img.loading="lazy";img.src=imageUrl(item.slides[0].path);img.alt=item.title;thumb.append(img);
+  if(item.slides.length>1){const badge=document.createElement("span");badge.className="slide-badge";badge.textContent=item.slides.length+" slides";thumb.append(badge);}
+  const label=document.createElement("div");label.className="project-label";label.textContent=item.title;
+  button.append(thumb,label);button.onclick=()=>openProject(item,shown);gallery.append(button);
+ }
+}
+const viewer=document.getElementById("viewer"),viewerImage=document.getElementById("viewerImage"),previous=document.getElementById("previous"),next=document.getElementById("next");
+function displaySlide(){const s=viewSlides[viewIndex];viewerImage.src=imageUrl(s.path);viewerImage.alt=s.title;document.getElementById("viewerTitle").textContent=s.title;document.getElementById("viewerCount").textContent=(viewIndex+1)+" / "+viewSlides.length;previous.disabled=viewIndex===0;next.disabled=viewIndex===viewSlides.length-1;}
+function openProject(item,shown){
+ if(item.slides.length>1){viewSlides=item.slides.map(s=>({...s,title:item.title}));viewIndex=0;}
+ else{viewSlides=shown.filter(p=>p.slides.length===1).map(p=>({...p.slides[0],title:p.title}));viewIndex=viewSlides.findIndex(s=>s.path===item.slides[0].path);}
+ displaySlide();viewer.showModal();document.body.style.overflow="hidden";
+}
+previous.onclick=()=>{if(viewIndex>0){viewIndex--;displaySlide();}};
+next.onclick=()=>{if(viewIndex<viewSlides.length-1){viewIndex++;displaySlide();}};
+document.getElementById("closeViewer").onclick=()=>viewer.close();
+viewer.addEventListener("close",()=>{document.body.style.overflow="";viewerImage.removeAttribute("src")});
+viewer.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")previous.click();if(e.key==="ArrowRight")next.click()});
+let touchX=0;viewerImage.addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+viewerImage.addEventListener("touchend",e=>{const delta=e.changedTouches[0].clientX-touchX;if(Math.abs(delta)>45){if(delta>0)previous.click();else next.click();}},{passive:true});
+render();
+async function discover(){
+ try{
+ const url="https://api.github.com/repos/creativeabhijeet/creativeabhijeet.github.io/git/trees/main?recursive=1";
+ const r=await fetch(url,{headers:{Accept:"application/vnd.github+json"},signal:AbortSignal.timeout(8000)});
+ if(!r.ok)throw new Error("Gallery discovery unavailable");
+ const data=await r.json();
+ if(!Array.isArray(data.tree))throw new Error("Invalid file listing");
+ const found=organize(data.tree.filter(f=>f.type==="blob").map(f=>f.path));
+ if(found.length){projects=found;render();}
+ }catch(err){console.info("Using the saved initial eight posts.");}
+}
+discover();
+for(const name of ["Full-Length Podcasts","Podcast Reels","Animated Reels","AI-Generated Videos","Colour Correction","iPhone Cinematic Shoots"]){
+ const card=document.createElement("div");card.className="card";const p=document.createElement("div");p.className="preview";p.textContent="Coming Soon";const h=document.createElement("h3");h.textContent=name;card.append(p,h);document.getElementById("videoGallery").append(card);
+}
 </script>
-
 </body>
 </html>
