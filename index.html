@@ -99,6 +99,49 @@ footer{padding:25px;text-align:center;color:var(--muted)}
  .motion-toolbar{display:none}
 }
 
+
+/* Project detail viewer: full uncropped artwork, brand, tools and description */
+#viewer{background:#121212;color:#fff;padding:20px 26px;overflow:auto}
+.viewer-wrap{height:100%;min-height:0;max-width:1500px;gap:14px}
+.viewer-head{flex:none}
+.viewer-head-label{color:#aaa;font-size:13px;font-weight:600}
+.viewer-content{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:24px;flex:1;min-height:0}
+.viewer-media{display:flex;flex-direction:column;min-height:0;min-width:0;gap:14px}
+.viewer-stage{flex:1;min-height:0;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px}
+.viewer-image-frame{width:100%;height:100%;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;background:#0c0c0c;border:1px solid #2e2e2e;border-radius:16px;overflow:hidden}
+.viewer-stage img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.viewer-controls{flex:none;flex-wrap:wrap;justify-content:space-between;padding:0 56px;gap:12px;font-size:13px;color:#d0d0d0}
+.viewer-original{color:#d5ff3f;font-weight:600;text-decoration:none}
+.viewer-original:hover{text-decoration:underline}
+.viewer-details{min-height:0;min-width:0;overflow:auto;align-self:start;max-height:100%;padding:28px;background:#202020;border:1px solid #3a3a3a;border-radius:20px}
+.viewer-category{color:#d5ff3f;font-size:12px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+#viewerTitle{font-size:clamp(25px,3vw,42px);line-height:1.13;letter-spacing:-.035em;overflow-wrap:anywhere}
+.viewer-meta{margin:26px 0;border-top:1px solid #404040;border-bottom:1px solid #404040}
+.viewer-meta>div{display:flex;flex-direction:column;gap:8px;padding:17px 0}
+.viewer-meta>div+div{border-top:1px solid #404040}
+.viewer-meta dt{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#aaa}
+.viewer-meta dd{font-weight:bold;font-size:16px;line-height:1.4;color:#f5f5f5;overflow-wrap:anywhere}
+.viewer-description h4{font-size:17px;margin:0 0 10px}
+.viewer-description p{font-size:15px;color:#c8c8c8;line-height:1.75;overflow-wrap:anywhere}
+.project .project-label{min-height:74px;align-items:center}
+.project-name{display:block;line-height:1.35;overflow-wrap:anywhere}
+.project-brand{display:block;margin-top:5px;color:var(--muted);font-size:12px;font-weight:400}
+.project-arrow{color:var(--accent);flex:none;font-size:18px}
+@media(max-width:760px){
+ #viewer{padding:12px;overflow:auto}
+ .viewer-wrap{min-height:100%;height:auto;gap:12px}
+ .viewer-head{position:sticky;top:-12px;background:#121212;z-index:3;padding:6px 0}
+ .viewer-content{display:flex;flex-direction:column;gap:18px;min-height:auto}
+ .viewer-media{flex:none}
+ .viewer-stage{flex:none;height:clamp(230px,52vh,560px);grid-template-columns:36px minmax(0,1fr) 36px;gap:5px}
+ .viewer-stage .viewer-button{width:36px;min-width:36px;height:36px}
+ .viewer-controls{padding:0 8px;gap:8px}
+ .viewer-details{width:100%;padding:21px;max-height:none;overflow:visible}
+ .project .project-label{min-height:76px}
+ .project-brand{font-size:11px}
+}
+@media(max-width:380px){.viewer-stage{grid-template-columns:30px minmax(0,1fr) 30px}.viewer-stage .viewer-button{width:30px;min-width:30px;height:30px}.viewer-details{padding:16px}}
+
 </style>
 </head>
 <body>
@@ -139,18 +182,92 @@ footer{padding:25px;text-align:center;color:var(--muted)}
 <a class="contact-card" href="https://www.youtube.com/@hariomsonawanevlog0928" target="_blank" rel="noopener noreferrer"><h3>YouTube</h3><p>Watch My Creative Videos</p></a>
 </div></section>
 </main><footer>© Creative Abhijeet</footer>
-<dialog id="viewer" aria-label="Design preview"><div class="viewer-wrap">
-<div class="viewer-head"><h3 id="viewerTitle"></h3><button id="closeViewer" class="viewer-button" aria-label="Close preview" type="button">×</button></div>
-<div class="viewer-stage"><button id="previous" class="viewer-button" aria-label="Previous image" type="button">‹</button><img id="viewerImage" alt=""><button id="next" class="viewer-button" aria-label="Next image" type="button">›</button></div>
-<div class="viewer-controls"><span id="viewerCount"></span></div>
-</div></dialog>
+<dialog id="viewer" aria-labelledby="viewerTitle"><div class="viewer-wrap">
+<div class="viewer-head"><span class="viewer-head-label">Project Preview</span><button id="closeViewer" class="viewer-button" aria-label="Close preview" type="button" autofocus>×</button></div>
+<div class="viewer-content">
+ <div class="viewer-media">
+  <div class="viewer-stage"><button id="previous" class="viewer-button" aria-label="Previous image" type="button">‹</button><div class="viewer-image-frame"><img id="viewerImage" alt=""></div><button id="next" class="viewer-button" aria-label="Next image" type="button">›</button></div>
+  <div class="viewer-controls"><span id="viewerCount" aria-live="polite"></span><a id="viewerFullImage" class="viewer-original" target="_blank" rel="noopener noreferrer">Open original image ↗</a></div>
+ </div>
+ <aside class="viewer-details" aria-label="Project information">
+  <p id="viewerCategory" class="viewer-category"></p>
+  <h3 id="viewerTitle"></h3>
+  <dl class="viewer-meta">
+   <div><dt>Brand</dt><dd id="viewerBrand"></dd></div>
+   <div><dt>Software Used</dt><dd id="viewerSoftware"></dd></div>
+  </dl>
+  <div class="viewer-description"><h4>About the Project</h4><p id="viewerDescription"></p></div>
+ </aside>
+</div></div></dialog>
 <script>
 document.getElementById("theme").addEventListener("click",function(){
 const light=document.body.classList.toggle("light");this.textContent=light?"Dark Mode":"Light Mode";
 });
 const categories={social:"Social Media",carousel:"Carousels",amazon:"Amazon Main Images",aplus:"Amazon A+ Content",packaging:"Packaging & Box Design",logo:"Logo & Brand Identity",thumbnail:"YouTube Thumbnails",brochure:"Brochures & Booklets",ai:"AI-Generated Images"};
 const names={social:"Social Media Design",carousel:"Carousel Project",amazon:"Amazon Main Images",aplus:"Amazon A+ Project",packaging:"Packaging Design",logo:"Logo Design",thumbnail:"YouTube Thumbnail",brochure:"Brochure & Booklet",ai:"AI Visual"};
-const initialFiles=["social-01.jpg.jpg","social-02.jpg.jpg","social-03.jpg.jpg","social-04.jpg.png","social-05.jpg.jpg","social-06.jpg.jpg","social-07.jpg.png","social-08.jpg.jpg"];
+const initialFiles=["social-01.jpg.jpg","social-02.jpg.jpg","social-03.jpg.jpg","social-04.jpg.png","social-05.jpg.jpg","social-06.jpg.jpg","social-07.jpg.png","social-08.jpg.jpg","carousel-01-slide-01.jpg.jpg","carousel-01-slide-02.jpg.jpg","carousel-01-slide-03.jpg.jpg","carousel-01-slide-04.jpg.jpg"];
+
+// Edit titles, brands, software and descriptions here. Keys use category and project number.
+const projectDetails={
+  "social-1": {
+    "title": "Everyday Kettle Campaign",
+    "brand": "Tesora",
+    "software": "Adobe Photoshop",
+    "description": "Product-focused social media creative showcasing a glass kettle for everyday moments. Warm beverage styling and bold typography bring attention to the product."
+  },
+  "social-2": {
+    "title": "New Era Agriculture",
+    "brand": "",
+    "software": "Adobe Photoshop",
+    "description": "Agriculture-themed editorial poster combining a field portrait, fresh green accents and clean typography."
+  },
+  "social-3": {
+    "title": "Onam Festival Creative",
+    "brand": "Balzano",
+    "software": "Adobe Photoshop",
+    "description": "Festive social media design celebrating Onam through traditional food styling, a textured green background and a clear seasonal greeting."
+  },
+  "social-4": {
+    "title": "Air Fryer Product Campaign",
+    "brand": "Balzano",
+    "software": "Adobe Photoshop",
+    "description": "Product advertising creative featuring an air fryer, appetising food visuals and concise messaging in a warm, high-contrast colour palette."
+  },
+  "social-5": {
+    "title": "Drag Your Emotion",
+    "brand": "",
+    "software": "Adobe Photoshop",
+    "description": "Expressive visual concept using a textured portrait, oversized typography and a dramatic colour treatment."
+  },
+  "social-6": {
+    "title": "Marathi Devotional Creative",
+    "brand": "",
+    "software": "Adobe Photoshop",
+    "description": "Devotional poster combining a temple deity composition, dramatic lighting and Marathi typography."
+  },
+  "social-7": {
+    "title": "Children's Day Campaign",
+    "brand": "Balzano",
+    "software": "Adobe Photoshop",
+    "description": "Playful festive social media design featuring a child and a portable blender, with bright colours and celebratory lettering."
+  },
+  "social-8": {
+    "title": "Better Kitchen, Better Choices",
+    "brand": "Tesora",
+    "software": "Adobe Photoshop",
+    "description": "Multi-product kitchen campaign presenting kettles and a cooktop in a coordinated product-focused layout."
+  },
+  "carousel-1": {
+    "title": "Winter Recipes Worth Saving",
+    "brand": "Balzano",
+    "software": "Adobe Photoshop",
+    "description": "Four-slide social media carousel showcasing the Balzano Nutri Blender through seasonal recipe ideas, ingredient styling and consistent visual storytelling."
+  }
+};
+function getProjectDetails(kind,id){
+ const info=projectDetails[kind+"-"+id]||{};
+ return {title:info.title||names[kind]+" "+String(id).padStart(2,"0"), brand:info.brand||"Not specified", software:info.software||"Not specified", description:info.description||"Project details will be added soon."};
+}
 const imageUrl=path=>path.split("/").map(encodeURIComponent).join("/");
 function organize(paths){
  const map=new Map();
@@ -162,7 +279,7 @@ function organize(paths){
   if(!match)continue;
   const kind=match[1].toLowerCase(),id=Number(match[2]),slide=Number(match[3]||1);
   const key=kind+"-"+id;
-  if(!map.has(key))map.set(key,{kind,id,title:names[kind]+" "+String(id).padStart(2,"0"),slides:[]});
+  if(!map.has(key))map.set(key,{kind,id,...getProjectDetails(kind,id),slides:[]});
   const item=map.get(key);
   if(!item.slides.some(s=>s.number===slide))item.slides.push({path,number:slide});
  }
@@ -241,16 +358,31 @@ function render(){
  message.textContent=shown.length?"":"Projects coming soon.";
  for(const item of shown){
   const button=document.createElement("button");button.type="button";button.className="project reveal-card";button.setAttribute("aria-label","View "+item.title);
-  const label=document.createElement("div");label.className="project-label";label.textContent=item.title;
-  button.append(makeThumb(item.kind,item),label);button.onclick=()=>openProject(item,shown);gallery.append(button);
+  const label=document.createElement("div");label.className="project-label";
+  const words=document.createElement("span");words.className="project-name";words.textContent=item.title;
+  if(item.brand!=="Not specified"){const brand=document.createElement("small");brand.className="project-brand";brand.textContent=item.brand;words.append(brand);}
+  const arrow=document.createElement("span");arrow.className="project-arrow";arrow.textContent="↗";arrow.setAttribute("aria-hidden","true");
+  label.append(words,arrow);button.append(makeThumb(item.kind,item),label);button.onclick=()=>openProject(item,shown);gallery.append(button);
  }
 }
 const viewer=document.getElementById("viewer"),viewerImage=document.getElementById("viewerImage"),previous=document.getElementById("previous"),next=document.getElementById("next");
-function displaySlide(){const s=viewSlides[viewIndex];viewerImage.src=imageUrl(s.path);viewerImage.alt=s.title;document.getElementById("viewerTitle").textContent=s.title;document.getElementById("viewerCount").textContent=(viewIndex+1)+" / "+viewSlides.length;previous.disabled=viewIndex===0;next.disabled=viewIndex===viewSlides.length-1;}
+function displaySlide(){
+ const s=viewSlides[viewIndex],project=s.project;
+ const src=imageUrl(s.path);
+ viewerImage.src=src;viewerImage.alt=project.title+(project.slides.length>1?" — Slide "+s.number:"");
+ document.getElementById("viewerFullImage").href=src;
+ document.getElementById("viewerTitle").textContent=project.title;
+ document.getElementById("viewerCategory").textContent=categories[project.kind];
+ document.getElementById("viewerBrand").textContent=project.brand;
+ document.getElementById("viewerSoftware").textContent=project.software;
+ document.getElementById("viewerDescription").textContent=project.description;
+ document.getElementById("viewerCount").textContent=(viewIndex+1)+" / "+viewSlides.length;
+ previous.disabled=viewIndex===0;next.disabled=viewIndex===viewSlides.length-1;
+}
 function openProject(item,shown){
- if(item.slides.length>1){viewSlides=item.slides.map(s=>({...s,title:item.title}));viewIndex=0;}
- else{viewSlides=shown.filter(p=>p.slides.length===1).map(p=>({...p.slides[0],title:p.title}));viewIndex=viewSlides.findIndex(s=>s.path===item.slides[0].path);}
- displaySlide();viewer.showModal();document.body.style.overflow="hidden";
+ if(item.slides.length>1){viewSlides=item.slides.map(s=>({...s,project:item}));viewIndex=0;}
+ else{viewSlides=shown.filter(p=>p.slides.length===1).map(p=>({...p.slides[0],project:p}));viewIndex=viewSlides.findIndex(s=>s.path===item.slides[0].path);}
+ displaySlide();viewer.showModal();viewer.scrollTop=0;document.body.style.overflow="hidden";
 }
 previous.onclick=()=>{if(viewIndex>0){viewIndex--;displaySlide();}};
 next.onclick=()=>{if(viewIndex<viewSlides.length-1){viewIndex++;displaySlide();}};
@@ -269,7 +401,7 @@ async function discover(){
  if(!Array.isArray(data.tree))throw new Error("Invalid file listing");
  const found=organize(data.tree.filter(f=>f.type==="blob").map(f=>f.path));
  if(found.length){projects=found;render();}
- }catch(err){console.info("Using the saved initial eight posts.");}
+ }catch(err){console.info("Using the saved initial project files.");}
 }
 discover();
 for(const name of ["Full-Length Podcasts","Podcast Reels","Animated Reels","AI-Generated Videos","Colour Correction","iPhone Cinematic Shoots"]){
